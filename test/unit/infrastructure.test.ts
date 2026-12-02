@@ -34,12 +34,18 @@ describe('TCMB bulletin parser', () => {
   });
 
   it('provider surfaces HTTP failures', async () => {
-    const provider = new TcmbRateProvider('http://x', (async () => new Response('', { status: 503 })) as typeof fetch);
+    const provider = new TcmbRateProvider(
+      'http://x',
+      (async () => new Response('', { status: 503 })) as typeof fetch,
+    );
     await expect(provider.fetchLatest()).rejects.toThrow(/503/);
   });
 
   it('provider parses a successful response', async () => {
-    const provider = new TcmbRateProvider('http://x', (async () => new Response(SAMPLE)) as typeof fetch);
+    const provider = new TcmbRateProvider(
+      'http://x',
+      (async () => new Response(SAMPLE)) as typeof fetch,
+    );
     await expect(provider.fetchLatest()).resolves.toMatchObject({ date: '2026-12-02' });
   });
 });
@@ -67,7 +73,10 @@ describe('retry policy', () => {
         }),
       }),
     };
-    const uow = new KyselyUnitOfWork(db as never, { maxRetries: 3, sleep: async (ms) => void sleeps.push(ms) });
+    const uow = new KyselyUnitOfWork(db as never, {
+      maxRetries: 3,
+      sleep: async (ms) => void sleeps.push(ms),
+    });
     await expect(uow.run(async () => 1)).rejects.toThrow('could not serialize');
     expect(attempts).toBe(4);
     expect(sleeps).toHaveLength(3);
@@ -83,6 +92,8 @@ describe('config', () => {
 
   it('fails fast on invalid values', () => {
     expect(() => loadConfig({})).toThrow(/DATABASE_URL/);
-    expect(() => loadConfig({ DATABASE_URL: 'postgres://h/d', BASE_CURRENCY: 'lira' })).toThrow(/BASE_CURRENCY/);
+    expect(() => loadConfig({ DATABASE_URL: 'postgres://h/d', BASE_CURRENCY: 'lira' })).toThrow(
+      /BASE_CURRENCY/,
+    );
   });
 });

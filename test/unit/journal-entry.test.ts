@@ -1,6 +1,11 @@
 import { normalSide } from '../../src/domain/account';
 import { DomainError } from '../../src/domain/errors';
-import { buildJournalEntry, LineInput, netEffect, reverseLines } from '../../src/domain/journal-entry';
+import {
+  buildJournalEntry,
+  LineInput,
+  netEffect,
+  reverseLines,
+} from '../../src/domain/journal-entry';
 import { Amount, FxRate } from '../../src/domain/money';
 
 const line = (direction: 'D' | 'C', amount: string, fx = '1', account = 'a'): LineInput => ({
@@ -22,7 +27,9 @@ describe('buildJournalEntry', () => {
   });
 
   it('supports split entries (1 debit, 2 credits)', () => {
-    expect(() => build([line('D', '100'), line('C', '60', '1', 'b'), line('C', '40', '1', 'c')])).not.toThrow();
+    expect(() =>
+      build([line('D', '100'), line('C', '60', '1', 'b'), line('C', '40', '1', 'c')]),
+    ).not.toThrow();
   });
 
   it('rejects an unbalanced entry with details', () => {
@@ -32,7 +39,10 @@ describe('buildJournalEntry', () => {
     } catch (error) {
       expect(error).toBeInstanceOf(DomainError);
       expect((error as DomainError).code).toBe('UNBALANCED_ENTRY');
-      expect((error as DomainError).details).toMatchObject({ debit: '100.0000', credit: '99.9999' });
+      expect((error as DomainError).details).toMatchObject({
+        debit: '100.0000',
+        credit: '99.9999',
+      });
     }
   });
 
@@ -60,7 +70,12 @@ describe('reverseLines', () => {
     expect(reversed.map((l) => l.direction)).toEqual(['C', 'D']);
     expect(reversed[0]?.fxRate.toString()).toBe('2.00000000');
     expect(() =>
-      buildJournalEntry({ description: 'r', postedAt: new Date(), baseCurrency: 'TRY', lines: reversed }),
+      buildJournalEntry({
+        description: 'r',
+        postedAt: new Date(),
+        baseCurrency: 'TRY',
+        lines: reversed,
+      }),
     ).not.toThrow();
   });
 });
