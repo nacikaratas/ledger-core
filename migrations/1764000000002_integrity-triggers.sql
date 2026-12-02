@@ -1,4 +1,4 @@
-﻿-- Up Migration
+-- Up Migration
 
 -- 1) A journal entry must balance (sum of debits = sum of credits in base currency).
 --    Deferred: checked at COMMIT, so lines can be inserted one by one inside the transaction.

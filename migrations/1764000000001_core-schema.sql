@@ -1,4 +1,4 @@
-﻿-- Up Migration
+-- Up Migration
 CREATE TABLE accounts (
   id            uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   code          text        NOT NULL,

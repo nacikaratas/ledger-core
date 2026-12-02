@@ -1,4 +1,4 @@
-﻿-- Up Migration
+-- Up Migration
 CREATE TABLE exchange_rates (
   id            bigint         GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
   currency      char(3)        NOT NULL,           -- the foreign currency being priced
