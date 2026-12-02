@@ -1,0 +1,29 @@
+Subquery Scan on s (actual rows=0 loops=1)
+  Filter: (s.posted_at >= '2026-11-01 00:00:00+00'::timestamp with time zone)
+  Rows Removed by Filter: 600
+  Buffers: shared hit=1298
+  ->  WindowAgg (actual rows=600 loops=1)
+        Buffers: shared hit=1298
+        ->  Sort (actual rows=600 loops=1)
+              Sort Key: e.posted_at, l.id
+              Sort Method: quicksort  Memory: 62kB
+              Buffers: shared hit=1298
+              ->  Hash Join (actual rows=600 loops=1)
+                    Hash Cond: (e.id = l.entry_id)
+                    Buffers: shared hit=1292
+                    ->  Seq Scan on journal_entries e (actual rows=60010 loops=1)
+                          Buffers: shared hit=682
+                    ->  Hash (actual rows=600 loops=1)
+                          Buckets: 1024  Batches: 1  Memory Usage: 47kB
+                          Buffers: shared hit=610
+                          ->  Bitmap Heap Scan on journal_lines l (actual rows=600 loops=1)
+                                Recheck Cond: (account_id = '5cc95c47-ec33-49d6-b129-079e1b9e737a'::uuid)
+                                Heap Blocks: exact=600
+                                Buffers: shared hit=610
+                                ->  Bitmap Index Scan on journal_lines_account_idx (actual rows=600 loops=1)
+                                      Index Cond: (account_id = '5cc95c47-ec33-49d6-b129-079e1b9e737a'::uuid)
+                                      Buffers: shared hit=10
+Planning:
+  Buffers: shared hit=154
+Planning Time: 1.578 ms
+Execution Time: 7.960 ms
